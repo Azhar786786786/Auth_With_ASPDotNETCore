@@ -1,0 +1,13 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    string returnUrl = ViewBag.ReturnUrl;
+}
+<h1>Login Page</h1>
+@* <form method="post" action="Login"> *@
+<form method="post" action="Login?ReturnUrl=@System.Net.WebUtility.UrlEncode(returnUrl)">
+    <input type="text" placeholder="Enter user name" name="username" /><br />
+    <input type="password" placeholder="Enter user password" name="userpassword" /><br />
+    <input type="submit" value="Submit" />
+</form>
